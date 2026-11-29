@@ -43,12 +43,15 @@ function getLocalePrice(locale: LocaleCode) {
 }
 
 function PricingContent() {
-  const { user, isPro, loading, profile } = useAuth();
+  const { user, isPro, loading, profile, refreshProfile } = useAuth();
   const { locale, t } = useTranslation();
   const searchParams = useSearchParams();
   const [checkoutLoading, setCheckoutLoading] = useState<string | null>(null);
   const [showAuth, setShowAuth] = useState(false);
   const [message, setMessage] = useState('');
+  const [promoCode, setPromoCode] = useState('');
+  const [promoLoading, setPromoLoading] = useState(false);
+  const [promoMessage, setPromoMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
 
   const prices = getLocalePrice(locale);
   const isLocalCurrency = locale !== 'en';
@@ -205,6 +208,85 @@ function PricingContent() {
               cursor: checkoutLoading ? 'wait' : 'pointer', opacity: checkoutLoading === PRICE_ANNUAL ? 0.7 : 1,
             }}>{checkoutLoading === PRICE_ANNUAL ? t('pricing.redirecting') : t('pricing.subscribe')}</button>
           </div>
+        </div>
+      )}
+
+      {/* Promo Code Section */}
+      {!isPro && (
+        <div style={{
+          marginTop: '40px', padding: '24px', borderRadius: '12px',
+          border: '1px dashed #d1d5db', backgroundColor: '#f9fafb', textAlign: 'center',
+        }}>
+          <p style={{ fontSize: '14px', color: '#6b7280', marginBottom: '12px' }}>
+            🎁 {locale === 'fr' ? 'Vous avez un code promo ?' : 'Have a promo code?'}
+          </p>
+          <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', maxWidth: '400px', margin: '0 auto' }}>
+            <input
+              type="text"
+              value={promoCode}
+              onChange={(e) => { setPromoCode(e.target.value.toUpperCase()); setPromoMessage(null); }}
+              placeholder={locale === 'fr' ? 'Entrez votre code' : 'Enter your code'}
+              style={{
+                flex: 1, padding: '10px 14px', borderRadius: '8px', border: '1px solid #d1d5db',
+                fontSize: '14px', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase',
+                outline: 'none',
+              }}
+            />
+            <button
+              onClick={async () => {
+                if (!promoCode.trim()) return;
+                if (!user) { setShowAuth(true); return; }
+                setPromoLoading(true);
+                setPromoMessage(null);
+                try {
+                  const res = await fetch('/api/redeem-code', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code: promoCode.trim(), userId: user.id }),
+                  });
+                  const data = await res.json();
+                  if (data.success) {
+                    setPromoMessage({
+                      text: locale === 'fr' ? '✅ Code activé ! Vous êtes maintenant Pro !' : '✅ Code activated! You are now Pro!',
+                      type: 'success',
+                    });
+                    await refreshProfile();
+                  } else {
+                    setPromoMessage({
+                      text: data.error === 'Invalid promo code'
+                        ? (locale === 'fr' ? '❌ Code invalide' : '❌ Invalid code')
+                        : data.error === 'Already a Pro member'
+                        ? (locale === 'fr' ? 'Vous êtes déjà Pro !' : 'You are already Pro!')
+                        : (data.error || 'Error'),
+                      type: 'error',
+                    });
+                  }
+                } catch {
+                  setPromoMessage({ text: 'Connection error', type: 'error' });
+                }
+                setPromoLoading(false);
+              }}
+              disabled={promoLoading || !promoCode.trim()}
+              style={{
+                padding: '10px 20px', backgroundColor: '#0D9488', color: 'white',
+                border: 'none', borderRadius: '8px', fontSize: '14px', fontWeight: 600,
+                cursor: promoLoading ? 'wait' : 'pointer', opacity: promoLoading ? 0.7 : 1,
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {promoLoading
+                ? '...'
+                : (locale === 'fr' ? 'Appliquer' : 'Apply')}
+            </button>
+          </div>
+          {promoMessage && (
+            <p style={{
+              marginTop: '10px', fontSize: '14px', fontWeight: 600,
+              color: promoMessage.type === 'success' ? '#16a34a' : '#dc2626',
+            }}>
+              {promoMessage.text}
+            </p>
+          )}
         </div>
       )}
 
