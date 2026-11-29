@@ -255,6 +255,8 @@ function PricingContent() {
                     setPromoMessage({
                       text: data.error === 'Invalid promo code'
                         ? (locale === 'fr' ? '❌ Code invalide' : '❌ Invalid code')
+                        : data.error === 'Code already used'
+                        ? (locale === 'fr' ? '❌ Ce code a déjà été utilisé' : '❌ This code has already been used')
                         : data.error === 'Already a Pro member'
                         ? (locale === 'fr' ? 'Vous êtes déjà Pro !' : 'You are already Pro!')
                         : (data.error || 'Error'),
