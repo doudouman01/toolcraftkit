@@ -44,7 +44,7 @@ export default function Page() {
         <p style={s.p}>Our free Percentage Calculator handles this instantly — no signup, no limits.</p>
         <Link href="/tools/percentage-calculator" style={s.cta}>Open Percentage Calculator →</Link>
 
-        <p style={{ ...s.p, marginTop: 24 }}>Also useful: our <Link href="/tools/income-tax-calculator" style={{ color: "#0D9488" }}>Income Tax Calculator</Link> for related calculations.</p>
+        <p style={{ ...s.p, marginTop: 24 }}>Also useful: our <Link href="/tools/tax-calculator" style={{ color: "#0D9488" }}>Income Tax Calculator</Link> for related calculations.</p>
       </main>
       <div style={{ maxWidth: 720, margin: "0 auto", padding: "0 20px" }}><Footer /></div>
     </>

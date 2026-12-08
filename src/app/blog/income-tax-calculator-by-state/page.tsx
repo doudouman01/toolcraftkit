@@ -42,7 +42,7 @@ export default function Page() {
 
         <h2 style={s.h2}>Try It Now</h2>
         <p style={s.p}>Our free Income Tax Calculator handles this instantly — no signup, no limits.</p>
-        <Link href="/tools/income-tax-calculator" style={s.cta}>Open Income Tax Calculator →</Link>
+        <Link href="/tools/tax-calculator" style={s.cta}>Open Income Tax Calculator →</Link>
 
         <p style={{ ...s.p, marginTop: 24 }}>Also useful: our <Link href="/tools/salary-calculator" style={{ color: "#0D9488" }}>Salary Calculator</Link> for related calculations.</p>
       </main>

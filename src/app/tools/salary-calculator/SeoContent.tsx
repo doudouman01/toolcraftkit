@@ -18,7 +18,7 @@ export default function SeoContent() {
       </ul>
       <div style={{ background: "#f0fdfa", border: "1px solid #99f6e4", borderRadius: "8px", padding: "16px", marginTop: "16px", marginBottom: "16px" }}>
         <div style={{ fontSize: "14px", fontWeight: 600, color: "#0D9488", marginBottom: "4px" }}>Pro Tip</div>
-        <p style={{ fontSize: "14px", lineHeight: "1.6", color: "#374151", margin: 0 }} dangerouslySetInnerHTML={{ __html: `Estimate your take-home pay after taxes with our <a href='/tools/income-tax-calculator' style='color:#0D9488'>Income Tax Calculator</a>.` }} />
+        <p style={{ fontSize: "14px", lineHeight: "1.6", color: "#374151", margin: 0 }} dangerouslySetInnerHTML={{ __html: `Estimate your take-home pay after taxes with our <a href='/tools/tax-calculator' style='color:#0D9488'>Income Tax Calculator</a>.` }} />
       </div>
     </section>
   );
