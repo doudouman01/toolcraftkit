@@ -30,6 +30,11 @@ export default function SeoContent() {
       <p style={{ fontSize: "15px", lineHeight: "1.7", color: "#374151", marginBottom: "12px" }}>The Web Speech API is supported in all major modern browsers. Google Chrome offers the widest selection of voices, including high-quality neural voices. Microsoft Edge provides excellent voice quality through Microsoft's speech engine. Safari on macOS and iOS uses Apple's built-in voices. Firefox supports the API with system-installed voices.</p>
       <p style={{ fontSize: "15px", lineHeight: "1.7", color: "#374151", marginBottom: "12px" }}>To expand your available voices, check your operating system's accessibility or language settings. On macOS, go to System Settings, then Accessibility, then Spoken Content to download additional voices. On Windows, go to Settings, then Time &amp; Language, then Speech to add more voice packs.</p>
 
+      <div style={{ background: "#eff6ff", border: "1px solid #bfdbfe", borderRadius: "8px", padding: "16px", marginTop: "16px", marginBottom: "16px" }}>
+        <div style={{ fontSize: "14px", fontWeight: 600, color: "#2563eb", marginBottom: "4px" }}>Need Professional Voiceovers?</div>
+        <p style={{ fontSize: "14px", lineHeight: "1.6", color: "#374151", margin: 0 }}>For studio-quality voiceovers with Canva and PowerPoint integrations, try <a href="https://get.murf.ai/text-to-speech-u5vqtlf1d2ws" target="_blank" rel="noopener sponsored" style={{ color: '#2563eb' }}>Murf AI</a>. <span style={{ fontSize: '0.85em', color: '#888' }}>Affiliate link: we may earn a commission at no extra cost to you.</span></p>
+      </div>
+
       <div style={{ background: "#f0fdfa", border: "1px solid #99f6e4", borderRadius: "8px", padding: "16px", marginTop: "16px", marginBottom: "16px" }}>
         <div style={{ fontSize: "14px", fontWeight: 600, color: "#0D9488", marginBottom: "4px" }}>Pro Tip</div>
         <p style={{ fontSize: "14px", lineHeight: "1.6", color: "#374151", margin: 0 }} dangerouslySetInnerHTML={{ __html: `Use this tool alongside our <a href='/tools/word-counter' style='color:#0D9488'>Word Counter</a> to check word count and estimated speaking time before reading aloud, or pair it with our <a href='/tools/text-compare' style='color:#0D9488'>Text Compare</a> tool to review edits by listening to both versions.` }} />

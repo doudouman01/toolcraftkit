@@ -156,6 +156,16 @@ export default function Page() {
           automated pipelines. For everything else, the free converter handles
           it.
         </p>
+        <p style={s.p}>
+          If you need professional voiceovers for presentations or e-learning,{" "}
+          <a href="https://get.murf.ai/text-to-speech-u5vqtlf1d2ws" target="_blank" rel="noopener sponsored" style={{ color: '#2563eb' }}>
+            Murf AI
+          </a>{" "}
+          offers a studio with Canva and PowerPoint integrations.{" "}
+          <span style={{ fontSize: '0.85em', color: '#888' }}>
+            Affiliate link: we may earn a commission at no extra cost to you.
+          </span>
+        </p>
 
         <h2 style={s.h2}>
           Text to Voice Generator for Content Creators
