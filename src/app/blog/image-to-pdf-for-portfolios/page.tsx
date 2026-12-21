@@ -45,6 +45,13 @@ export default function Page() {
         <Link href="/tools/image-to-pdf" style={s.cta}>Open Image to PDF →</Link>
 
         <p style={{ ...s.p, marginTop: 24 }}>Also useful: our <Link href="/tools/image-compressor" style={{ color: "#0D9488" }}>Image Compressor</Link> for related calculations.</p>
+
+        <div style={{ background: '#eef2ff', border: '1px solid #c7d2fe', borderRadius: '10px', padding: '20px', marginTop: '24px', textAlign: 'center' }}>
+          <h3 style={{ margin: '0 0 8px', fontSize: '1.1rem', fontWeight: 700, color: '#1e3a5f' }}>Need a live portfolio website?</h3>
+          <p style={{ fontSize: '0.95rem', color: '#475569', margin: '0 0 12px' }}>Pixpa is a website builder made for photographers, artists and designers — with client galleries, an online store, and a blog in one platform.</p>
+          <a href="https://www.pixpa.com?via=xavier-86779e" target="_blank" rel="noopener sponsored" style={{ display: 'inline-block', padding: '10px 24px', background: '#4f46e5', color: '#fff', borderRadius: '6px', textDecoration: 'none', fontWeight: 600, fontSize: '0.95rem' }}>Visit Pixpa →</a>
+          <p style={{ fontSize: '0.75rem', color: '#94a3b8', margin: '10px 0 0' }}>Affiliate link: we may earn a commission at no extra cost to you.</p>
+        </div>
       </main>
       <div style={{ maxWidth: 720, margin: "0 auto", padding: "0 20px" }}><Footer /></div>
     </>
